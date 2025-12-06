@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная карта плато Лагонаки</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Интерактивная карта плато Лагонаки</h1>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    // Инициализация карты
+    var map = L.map('map').setView([44.0742, 40.1536], 10);
+
+    // Добавление слоя карты
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Достопримечательности
+    var attractions = [
+        { name: "Поселок Лагонаки", coords: [44.0742, 40.1536], description: "Начальная точка маршрута." },
+        { name: "Водопад Руфабго", coords: [44.0692, 40.1390], description: "Один из самых красивых водопадов региона." },
+        { name: "Пещера 'Темная'", coords: [44.0610, 40.1280], description: "Уникальная пещера с сталактитами и сталагмитами." },
+        { name: "Озеро 'Лагонаки'", coords: [44.0480, 40.1150], description: "Красивое высокогорное озеро." },
+        { name: "Скалистые обрывы 'Лагонаки'", coords: [44.0360, 40.0970], description: "Впечатляющие скалы с панорамными видами." },
+        { name: "Долина 'Небесных Скал'", coords: [44.0200, 40.0750], description: "Уникальное природное образование." }
+    ];
+
+    // Добавление маркеров на карту
+    attractions.forEach(function(attraction) {
+        L.marker(attraction.coords)
+            .addTo(map)
+            .bindPopup('<b>' + attraction.name + '</b><br>' + attraction.description);
+    });
+</script>
+
+</body>
+</html>
